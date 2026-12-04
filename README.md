@@ -2,6 +2,14 @@
 
 Exploratory analysis, quality auditing and unsupervised voice clustering for Hebrew speech. This repository contains reproducible analysis code, executed notebooks, reports, compact feature tables and cached ECAPA representations. It is **not** a trained deepfake detector or a completed 20-hour synthetic corpus.
 
+## Hebrew pairing pilot
+
+The [live pairing explorer](https://amitnahum18.github.io/HebrewDeepFake/) shows the 1,063 planned pairs for the 150-minute real-audio pilot. Choose a train, validation, or test split, then inspect providers, models, voices, and transcript excerpts.
+
+All planned pairs have voice assignments. Synthetic audio is pending. The OpenAI test allocation uses `gpt-4o-mini-tts`, `tts-1`, and `gpt-realtime-mini`, with 29 planned pairs each.
+
+The explorer is published for research on Hebrew synthetic-speech detection. Transcript excerpts are attributed to [ivrit.ai Crowd Recital](https://huggingface.co/datasets/ivrit-ai/crowd-recital) and the underlying source texts where identified. The [ivrit.ai v2 license](https://www.ivrit.ai/en/license/) applies to the dataset excerpts.
+
 ## Current inventory
 
 | Source | Recordings / excerpts | Identity groups | Scope |

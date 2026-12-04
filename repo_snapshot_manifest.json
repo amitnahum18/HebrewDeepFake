@@ -929,8 +929,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8422,
-      "sha256": "def5cf5f08f7ea788274f4dda6d3f4415e30dbbbb8c0e8faef3f67e389c019a5"
+      "bytes": 9222,
+      "sha256": "dec2dd4a2e0f78c644b4c2bc8da74b9d8ba2b3c19363c1b567efbc50441ee387"
     },
     {
       "path": "README_EDA.md",
@@ -1741,10 +1741,20 @@
       "path": "write_voice_distribution_report.py",
       "bytes": 16363,
       "sha256": "432d1113fc2c0daea08de3ac7f0dcb669e4d9b5d34312ce7d714042722337baf"
+    },
+    {
+      "path": "docs/index.html",
+      "bytes": 676802,
+      "sha256": "79ce2ea2104de611fa641a5c2dfeb44bd85871ec626f2cf291c403c60e87d386"
+    },
+    {
+      "path": "docs/.nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "file_count": 348,
-  "total_bytes": 46392036,
+  "file_count": 350,
+  "total_bytes": 47069638,
   "excluded_real_exports": [
     {
       "path": "eda_outputs/recording_features.csv",
@@ -1788,5 +1798,11 @@
     "scope": "raw and listening-level representations of selected real/synthetic excerpts; explicitly requested playable examples"
   },
   "credential_pattern_scan": "passed; no candidate matches; secret values never printed",
-  "note": "Historical run paths/hashes retained. Rebuild audio-dependent exports for a new machine. LICENSE belongs to existing remote and is unchanged."
+  "note": "Historical run paths/hashes retained. Rebuild audio-dependent exports for a new machine. LICENSE belongs to existing remote and is unchanged.",
+  "included_pairing_explorer": {
+    "path": "docs/index.html",
+    "planned_pairs": 1063,
+    "verified_audio_pairs": 0,
+    "scope": "Research preview with attributed transcript excerpts and pairing metadata"
+  }
 }
