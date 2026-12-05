@@ -1769,8 +1769,8 @@
     },
     {
       "path": "synthesis_dashboard/README.md",
-      "bytes": 3503,
-      "sha256": "8bd7f1ea5979daf10c28f476d0e425a9998e931e9fb7f813f7ae59c86a4c73c5"
+      "bytes": 3577,
+      "sha256": "d6a25efe2790cecbc71297fdfc20db660d84736cc36afd9954a8b1c8396875d2"
     },
     {
       "path": "synthesis_dashboard/server.py",
@@ -1806,10 +1806,15 @@
       "path": "synthesis_dashboard/openai_pairing_manifest.csv",
       "bytes": 29567,
       "sha256": "3410930a6987325f20ce00b74b119359d8053e3e36a7424b2da3e08f7c4777e8"
+    },
+    {
+      "path": "synthesis_dashboard/SETUP_OPENAI_HE.md",
+      "bytes": 7141,
+      "sha256": "ac241f1e3b5d281c9a60edf48455cee420ad2006f64debffddc63ce32733e3d1"
     }
   ],
-  "file_count": 361,
-  "total_bytes": 47161436,
+  "file_count": 362,
+  "total_bytes": 47168651,
   "excluded_real_exports": [
     {
       "path": "eda_outputs/recording_features.csv",

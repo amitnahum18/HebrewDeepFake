@@ -1,5 +1,7 @@
 # Hebrew synthesis dashboard
 
+[מדריך הפעלה בעברית לענף OpenAI](SETUP_OPENAI_HE.md)
+
 From the repository root, install dependencies with `python -m pip install -r requirements-dashboard.txt`. Run `python -m synthesis_dashboard.server --port 8765` and open `http://127.0.0.1:8765/`. A fresh checkout loads the included [OpenAI pairing queue](openai_pairing_manifest.csv). It contains 87 test requests, 29 per model, with their assigned voices and exact Hebrew transcripts.
 
 If available, the local full pilot manifest takes precedence. To explicitly select a manifest, pass `--manifest PATH_TO_PAIRING_CSV`. When switching manifests after starting a dataset, pass a separate `--data-dir` so the original dataset and budget ledger stay intact. The OpenAI queue supplies the text for synthesis. Listening to authentic recordings also requires the local real-audio package and the full pairing manifest.
