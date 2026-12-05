@@ -6,7 +6,9 @@ Copy `.env.example` to `.env` and fill `OPENROUTER_API_KEY` and `OPENAI_API_KEY`
 
 The local $10 guard reserves funds before every request, serializes paid requests, and retains the reservation when a provider does not report a charge. OpenRouter reported cost, Realtime token-derived cost and Speech estimates are shown separately. This is an application limit for its own ledger. Provider adjustments, external key activity, and models without a provider-side output cap can cause actual charges to differ. Use provider-side spend controls where available.
 
-Start with one clip per model to verify the route. A generated file becomes a dataset-approved record only after one of the reviewers accepts it in the dashboard. Stop pauses dispatch after the in-flight request. Failed or rejected clips require an explicit retry, with at most two attempts per pair. A transport interruption can still be billable.
+Start with one clip per model to verify the route. Generated files enter the review queue before approval. Stop pauses dispatch after the in-flight request. Failed or rejected clips require an explicit retry, with at most two attempts per pair. A transport interruption can still be billable.
+
+The manifest records the approval basis. An individual review and a batch approval requested by the dataset owner are recorded separately. Batch approval marks the take accepted and leaves transcript listening verification unconfirmed. The original audio, WAV derivative, sidecar and billing record remain on disk.
 
 `synthetic_dataset/` contains the following.
 

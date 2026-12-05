@@ -41,7 +41,7 @@ class Store:
                 CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS pairs (
                     id TEXT PRIMARY KEY, model TEXT NOT NULL, split TEXT NOT NULL, payload TEXT NOT NULL,
-                    status TEXT NOT NULL DEFAULT 'pending', reviewed_at TEXT
+                    status TEXT NOT NULL DEFAULT 'pending', reviewed_at TEXT, approval_basis TEXT
                 );
                 CREATE TABLE IF NOT EXISTS attempts (
                     id INTEGER PRIMARY KEY, pair_id TEXT NOT NULL REFERENCES pairs(id),
@@ -55,6 +55,10 @@ class Store:
                 CREATE UNIQUE INDEX IF NOT EXISTS one_running_request ON attempts(status) WHERE status='running';
             """)
             with db:
+                if "approval_basis" not in {r["name"] for r in db.execute("PRAGMA table_info(pairs)")}:
+                    db.execute("ALTER TABLE pairs ADD COLUMN approval_basis TEXT")
+                    db.execute("""UPDATE pairs SET approval_basis='individual_review'
+                                  WHERE status IN ('accepted','rejected')""")
                 old = db.execute("SELECT value FROM config WHERE key='manifest_sha256'").fetchone()
                 if old is not None and old["value"] != fingerprint:
                     raise RuntimeError("The pairing manifest changed. Use a separate dataset directory or restore the original.")
@@ -100,7 +104,7 @@ class Store:
                 raise ValueError("The next reservation would exceed the $10 budget.")
             result = db.execute("""INSERT INTO attempts(pair_id,status,reserved,accounted,chars,started_at)
                                  VALUES(?,'running',?,?,?,?)""", (pair, amount, amount, chars, stamp()))
-            db.execute("UPDATE pairs SET status='running', reviewed_at=NULL WHERE id=?", (pair,))
+            db.execute("UPDATE pairs SET status='running', reviewed_at=NULL, approval_basis=NULL WHERE id=?", (pair,))
             return result.lastrowid
 
     def finish(self, attempt, result, rate_based=False):
@@ -130,10 +134,19 @@ class Store:
 
     def review(self, pair, decision):
         with self.connection() as db, db:
-            result = db.execute("UPDATE pairs SET status=?, reviewed_at=? WHERE id=? AND status='review'",
+            result = db.execute("""UPDATE pairs SET status=?, reviewed_at=?, approval_basis='individual_review'
+                                   WHERE id=? AND status='review'""",
                                 (decision, stamp(), pair))
             if result.rowcount != 1:
                 raise ValueError("This recording is not waiting for review.")
+
+    def approve_batch(self, pairs):
+        with self.connection() as db, db:
+            for pair in pairs:
+                result = db.execute("""UPDATE pairs SET status='accepted', reviewed_at=?, approval_basis='user_bulk'
+                                       WHERE id=? AND status='review'""", (stamp(), pair))
+                if result.rowcount != 1:
+                    raise ValueError(f"Pair {pair} is no longer waiting for review.")
 
     def select(self, model=None, pair=None, pending=False, limit=None):
         where, params = [], []
@@ -204,8 +217,10 @@ class Store:
                        synthetic_duration_s=record["duration"] if generated else "",
                        served_model=record["served_model"] or "", synthetic_pcm_sha256=record["pcm_sha256"] if generated else "",
                        synthetic_transcript_qc={"accepted": "human_accepted", "rejected": "human_rejected"}.get(
-                           record["status"], "pending" if generated else ""),
-                       synthetic_attempt_id=record["attempt"] or "", reviewed_at=record["reviewed_at"] or "")
+                           record["status"], "pending" if generated else "")
+                       if record["approval_basis"] != "user_bulk" else "not_verified_by_listening",
+                       synthetic_attempt_id=record["attempt"] or "", reviewed_at=record["reviewed_at"] or "",
+                       approval_basis=record["approval_basis"] or "")
             rows.append(row)
         self.write_csv("manifest.csv", rows, list(rows[0]))
         with self.connection() as db:
