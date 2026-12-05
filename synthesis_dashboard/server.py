@@ -16,6 +16,7 @@ from .store import CAP, Store, atomic_write
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "outputs/hebrew-real-synthetic-pairing/Hebrew_Pairing_Manifest.csv"
+OPENAI_MANIFEST = Path(__file__).with_name("openai_pairing_manifest.csv")
 DATA = ROOT / "synthetic_dataset"
 ENV = ROOT / ".env"
 KEYS = ("OPENROUTER_API_KEY", "OPENAI_API_KEY", "OPENAI_REALTIME_MINI_AUDIO_USD_PER_MILLION")
@@ -137,7 +138,7 @@ class Dashboard:
         if folder.is_dir():
             metadata = {
                 "pair_id": row["pair_id"], "real_clip_id": row["real_clip_id"], "split": row["split"],
-                "real_audio_path": row["real_audio_path"], "transcript_he": row["transcript_he"],
+                "real_audio_path": row.get("real_audio_path", ""), "transcript_he": row["transcript_he"],
                 "model": model, "route": spec.route, "voice": row["proposed_voice_selector"],
                 "attempt_id": attempt, "technical": technical, "provider": result,
             }
@@ -251,7 +252,7 @@ def create_app(dashboard):
             row = json.loads(record["payload"])
             output.append({key: record[key] for key in ("id", "split", "status", "error", "duration", "attempt", "attempt_count")}
                           | {"voice": row["proposed_voice"], "text": row["transcript_he"],
-                             "has_audio": bool(record["audio"])})
+                             "has_audio": bool(record["audio"]), "has_real_audio": bool(row.get("real_audio_path"))})
         return jsonify(output)
 
     @app.post("/api/clips/<pair>/review")
@@ -272,7 +273,7 @@ def create_app(dashboard):
         row = matches[0]
         if kind == "real":
             folder = ROOT / "hebrew-real-recordings-pilot"
-            path = ROOT / json.loads(row["payload"])["real_audio_path"]
+            path = ROOT / json.loads(row["payload"]).get("real_audio_path", "")
         else:
             folder = dashboard.store.folder
             path = folder / row["audio"] if row["audio"] else folder
@@ -293,13 +294,16 @@ def create_app(dashboard):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Local pairing CSV.")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST if MANIFEST.is_file() else OPENAI_MANIFEST,
+                        help="Pairing CSV. Defaults to the local full pilot or the included OpenAI queue.")
+    parser.add_argument("--data-dir", type=Path, default=DATA, help="Dataset and billing ledger directory.")
     args = parser.parse_args()
     if not args.manifest.is_file():
         parser.error("Supply the local pairing CSV with --manifest.")
-    DATA.mkdir(parents=True, exist_ok=True)
+    directory = args.data_dir.resolve()
+    directory.mkdir(parents=True, exist_ok=True)
     # One server owns the ledger. The OS releases this lock on exit or crash.
-    lockfile = DATA / ".dashboard.lock"
+    lockfile = directory / ".dashboard.lock"
     with lockfile.open("a+b") as lock:
         if lock.tell() == 0:
             lock.write(b"0")
@@ -311,7 +315,7 @@ def main():
         else:
             import fcntl
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        create_app(Dashboard(DATA, args.manifest)).run(host="127.0.0.1", port=args.port, debug=False,
+        create_app(Dashboard(directory, args.manifest)).run(host="127.0.0.1", port=args.port, debug=False,
                                                  use_reloader=False, threaded=True)
 
 

@@ -46,10 +46,13 @@ function renderStatus() {
   $("held").textContent = usd(costs.held);
   $("tokens").textContent = number.format(costs.input_tokens || 0) + " / " + number.format(costs.output_tokens || 0);
   $("characters").textContent = number.format(costs.billed_chars || 0);
-  const missing = Object.keys(status.keys).filter(key=>!status.keys[key]);
+  const routes = Object.values(models).map(model=>model.route);
+  const missing = [...new Set(routes.map(route=>route==="OpenRouter" ? "OPENROUTER_API_KEY" : "OPENAI_API_KEY"))]
+    .filter(key=>!status.keys[key]);
   $("keys").textContent = missing.length ? "חסרים מפתחות ב־.env · " + missing.join(" / ") : "";
   $("stop").disabled = !active || active === "billing";
   $("reconcile").disabled = Boolean(active) || !status.keys.OPENROUTER_API_KEY;
+  $("reconcile").hidden = !routes.includes("OpenRouter");
   $("feedback").textContent = localError || status.export_error || status.message || (active ? "הדשבורד עובד…" : "");
   const modelSignature = JSON.stringify([selected, ...Object.values(models).map(m=>m.counts)]);
   if (modelSignature !== lastModels) {
@@ -111,7 +114,8 @@ function renderClips() {
     if (row.error) card.append(element("p", row.error, "warning"));
     if (row.has_audio) {
       const players = element("div", "", "players");
-      players.append(player(row,"real","מקור אמיתי"), player(row,"synthetic","אודיו שנוצר בסינתזה"));
+      if (row.has_real_audio) players.append(player(row,"real","מקור אמיתי"));
+      players.append(player(row,"synthetic","אודיו שנוצר בסינתזה"));
       card.append(players);
     }
     const controls = element("div", "", "clip-actions");

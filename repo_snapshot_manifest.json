@@ -1769,18 +1769,18 @@
     },
     {
       "path": "synthesis_dashboard/README.md",
-      "bytes": 2605,
-      "sha256": "93dd61de6dbf79d501e017359d54cebbdce6b2343643f3d04813768cfb47ee92"
+      "bytes": 3503,
+      "sha256": "8bd7f1ea5979daf10c28f476d0e425a9998e931e9fb7f813f7ae59c86a4c73c5"
     },
     {
       "path": "synthesis_dashboard/server.py",
-      "bytes": 13524,
-      "sha256": "0608c049fc37e46ea4a957811dad0b79f19f9289d1c9707b9401fd6fc10319da"
+      "bytes": 13954,
+      "sha256": "fd78e7722d59e3cde902c46c6f295c3e16ed49838e3fda0d3f7efb0173ec4143"
     },
     {
       "path": "synthesis_dashboard/store.py",
-      "bytes": 14466,
-      "sha256": "997b5030489378ae3742fd42f9388ddc0a002a30bdc6c90f150a7c7946410bd2"
+      "bytes": 14552,
+      "sha256": "57ec487935064c8293e19ae92d86d4e9ab75c519301d33ed2d256654b51aea15"
     },
     {
       "path": "synthesis_dashboard/providers.py",
@@ -1799,12 +1799,17 @@
     },
     {
       "path": "synthesis_dashboard/static/dashboard.js",
-      "bytes": 8961,
-      "sha256": "cf148a0bb0707a375768251f536f9d30db67c724872c97f22bba39c7d00d171a"
+      "bytes": 9205,
+      "sha256": "032431b0aa469106fe518f5daa4e9105c90fb648755f070e83c22d25a51319dd"
+    },
+    {
+      "path": "synthesis_dashboard/openai_pairing_manifest.csv",
+      "bytes": 29567,
+      "sha256": "3410930a6987325f20ce00b74b119359d8053e3e36a7424b2da3e08f7c4777e8"
     }
   ],
-  "file_count": 360,
-  "total_bytes": 47130211,
+  "file_count": 361,
+  "total_bytes": 47161436,
   "excluded_real_exports": [
     {
       "path": "eda_outputs/recording_features.csv",

@@ -1,8 +1,12 @@
 # Hebrew synthesis dashboard
 
-From the repository root, install dependencies with `python -m pip install -r requirements-dashboard.txt`. Run `python -m synthesis_dashboard.server --port 8765 --manifest PATH_TO_PAIRING_CSV` and open `http://127.0.0.1:8765/`. The CSV is the local pilot pairing export. Provide it separately when setting up a fresh checkout. Listening to real clips also requires the local real-audio package in the workspace.
+From the repository root, install dependencies with `python -m pip install -r requirements-dashboard.txt`. Run `python -m synthesis_dashboard.server --port 8765` and open `http://127.0.0.1:8765/`. A fresh checkout loads the included [OpenAI pairing queue](openai_pairing_manifest.csv). It contains 87 test requests, 29 per model, with their assigned voices and exact Hebrew transcripts.
 
-Copy `.env.example` to `.env` and fill `OPENROUTER_API_KEY` and `OPENAI_API_KEY` locally. The dashboard reloads the file without a restart. For `gpt-realtime-mini`, also set `OPENAI_REALTIME_MINI_AUDIO_USD_PER_MILLION` to the verified legacy audio output rate for your account. The other models are available independently.
+If available, the local full pilot manifest takes precedence. To explicitly select a manifest, pass `--manifest PATH_TO_PAIRING_CSV`. When switching manifests after starting a dataset, pass a separate `--data-dir` so the original dataset and budget ledger stay intact. The OpenAI queue supplies the text for synthesis. Listening to authentic recordings also requires the local real-audio package and the full pairing manifest.
+
+Copy `.env.example` to `.env` and fill `OPENAI_API_KEY` for the OpenAI queue. Set `OPENROUTER_API_KEY` only if using an OpenRouter model in the full pilot. The dashboard reloads the file without a restart. For `gpt-realtime-mini`, also set `OPENAI_REALTIME_MINI_AUDIO_USD_PER_MILLION` to the verified legacy audio output rate for your account. The other models are available independently.
+
+The queue is for research on Hebrew synthetic-speech detection. Its transcript excerpts are from [ivrit.ai Crowd Recital](https://huggingface.co/datasets/ivrit-ai/crowd-recital) under the [ivrit.ai v2 license](https://www.ivrit.ai/en/license/). The [pairing explorer](https://amitnahum18.github.io/HebrewDeepFake/) includes source attribution for each excerpt. The queue contains no audio files or source-recording identifiers.
 
 The local $10 guard reserves funds before every request, serializes paid requests, and retains the reservation when a provider does not report a charge. OpenRouter reported cost, Realtime token-derived cost and Speech estimates are shown separately. This is an application limit for its own ledger. Provider adjustments, external key activity, and models without a provider-side output cap can cause actual charges to differ. Use provider-side spend controls where available.
 

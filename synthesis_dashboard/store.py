@@ -64,8 +64,8 @@ class Store:
                     raise RuntimeError("The pairing manifest changed. Use a separate dataset directory or restore the original.")
                 if old is None:
                     rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
-                    if not rows or {r["planned_model"] for r in rows} != set(MODELS):
-                        raise ValueError("The pairing manifest must contain the eight approved model IDs.")
+                    if not rows or not {r["planned_model"] for r in rows} <= MODELS.keys():
+                        raise ValueError("The pairing manifest must contain rows for approved model IDs.")
                     for row in rows:
                         model, pair = row["planned_model"], row["pair_id"]
                         if (not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", pair)
@@ -175,7 +175,8 @@ class Store:
                          SUM(COALESCE(a.input_tokens,0)) input_tokens,SUM(COALESCE(a.output_tokens,0)) output_tokens,
                          SUM(CASE WHEN p.model LIKE 'elevenlabs/%' OR p.model='openai/tts-1' THEN a.chars ELSE 0 END) billed_chars,
                          COUNT(*) attempts FROM attempts a JOIN pairs p ON p.id=a.pair_id GROUP BY p.model""").fetchall()
-        records = {key: {"counts": Counter(), "splits": {}, "cost": {}} for key in MODELS}
+        active_models = {row["model"] for row in counts}
+        records = {key: {"counts": Counter(), "splits": {}, "cost": {}} for key in MODELS if key in active_models}
         for row in counts:
             model = records[row["model"]]
             model["counts"][row["status"]] += row["total"]
