@@ -1,0 +1,6 @@
+-r requirements-openrouter.txt
+Flask>=3.0,<4
+python-dotenv>=1,<2
+websockets>=14,<16
+av>=14,<17
+numpy>=1.26,<3

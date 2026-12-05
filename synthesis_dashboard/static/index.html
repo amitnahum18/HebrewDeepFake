@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>דשבורד סינתזה בעברית</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>ייצור אודיו בעברית</h1><p>סינתזה ובקרת איכות לפיילוט הזיווגים</p></div>
+    <button id="stop" class="secondary" disabled>עצירה אחרי ההקלטה הנוכחית</button>
+  </header>
+  <section class="metrics" aria-label="התקדמות ותקציב">
+    <article><h2>הקלטות שנוצרו</h2><strong id="generated" dir="ltr">—</strong><small id="generated-detail"></small></article>
+    <article><h2>הקלטות שאושרו</h2><strong id="accepted">—</strong><small>לאחר האזנה לאודיו הסינתטי</small></article>
+    <article><h2>תקציב מנוצל ומשוריין</h2><strong id="budget" dir="ltr">—</strong><progress id="meter" max="10"></progress><small id="remaining"></small></article>
+  </section>
+  <section class="billing" aria-label="פירוט חיוב">
+    <div><span>חיוב מדווח</span><b id="reported" dir="ltr">—</b></div>
+    <div><span>מחושב מטוקנים מדווחים</span><b id="measured" dir="ltr">—</b></div>
+    <div><span>אומדן שטרם אומת</span><b id="estimate" dir="ltr">—</b></div>
+    <div><span>שריון ללא חיוב סופי</span><b id="held" dir="ltr">—</b></div>
+    <div><span>טוקנים מדווחים · קלט / פלט</span><b id="tokens" dir="ltr">—</b></div>
+    <div><span>תווים שנשלחו למסלולי חיוב לפי תו</span><b id="characters" dir="ltr">—</b></div>
+  </section>
+  <p id="keys" class="notice"></p>
+  <p id="feedback" class="feedback" role="status"></p>
+  <section class="layout" aria-label="מודלים וסינתזה">
+    <aside><h2>מודלים</h2><div id="models"></div></aside>
+    <section class="panel">
+      <div class="panel-head"><div><h2 id="model-name">בחרו מודל</h2><p id="model-info"></p></div><span id="model-count"></span></div>
+      <progress id="model-progress" max="1"></progress>
+      <div id="splits" class="splits"></div>
+      <form id="batch">
+        <label for="count">הקלטות באצווה</label><input type="number" id="count" value="1" min="1" max="1063" required>
+        <button id="start" disabled>התחלת סינתזה בתשלום</button>
+      </form>
+      <p id="model-block" class="warning"></p>
+      <div class="filters">
+        <label for="filter">הקלטות</label>
+        <select id="filter">
+          <option value="review">ממתינות להאזנה</option><option value="accepted">אושרו</option>
+          <option value="failed">נכשלו</option><option value="rejected">נדחו</option>
+          <option value="pending">ממתינות לסינתזה</option><option value="all">הכול</option>
+        </select>
+        <label for="split-filter">חלוקה</label>
+        <select id="split-filter"><option value="all">הכול</option><option value="train">אימון</option>
+          <option value="validation">אימות</option><option value="test">מבחן</option></select>
+      </div>
+      <div id="clips"></div>
+      <div class="pagination"><button id="prev" class="secondary">הקודם</button><span id="page-label"></span><button id="next" class="secondary">הבא</button></div>
+    </section>
+  </section>
+  <footer>
+    <a href="/api/export/manifest.csv">הורדת מניפסט CSV</a><a href="/api/export/billing.csv">הורדת יומן חיובים CSV</a>
+    <button class="secondary" id="export">רענון CSV</button><button class="secondary" id="reconcile">סנכרון חיובי OpenRouter</button>
+    <p>מגבלת האפליקציה מבוססת על חיובים ושריונים. חלק מהספקים מדווחים באיחור, ועלויות מחוץ לדשבורד אינן כלולות.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -18,8 +18,8 @@ class OpenRouterError(RuntimeError):
     """A safe, actionable error without raw provider bodies or credentials."""
 
 
-def make_client(*, timeout: float = 45.0, http_client=None) -> OpenAI:
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+def make_client(*, timeout: float = 45.0, http_client=None, api_key: str | None = None) -> OpenAI:
+    key = (api_key if api_key is not None else os.environ.get("OPENROUTER_API_KEY", "")).strip()
     if not key:
         raise OpenRouterError(
             "OPENROUTER_API_KEY is not set. Create a key at https://openrouter.ai/keys "
@@ -110,6 +110,7 @@ def request_speech(
     timeout: float = 90.0,
     extra_body: dict[str, Any] | None = None,
     http_client=None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     _validate_input(text, model)
     if not voice.strip():
@@ -122,7 +123,7 @@ def request_speech(
     if destination.exists() or destination.with_suffix(destination.suffix + ".json").exists():
         raise OpenRouterError("Output already exists. Choose a new --output path.")
     try:
-        with make_client(timeout=timeout, http_client=http_client) as client:
+        with make_client(timeout=timeout, http_client=http_client, api_key=api_key) as client:
             with client.audio.speech.with_streaming_response.create(
                 model=model, input=text, voice=voice, response_format=response_format,
                 extra_body=extra_body,

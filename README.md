@@ -10,6 +10,10 @@ All planned pairs have voice assignments. Synthetic audio is pending. The OpenAI
 
 The explorer is published for research on Hebrew synthetic-speech detection. Transcript excerpts are attributed to [ivrit.ai Crowd Recital](https://huggingface.co/datasets/ivrit-ai/crowd-recital) and the underlying source texts where identified. The [ivrit.ai v2 license](https://www.ivrit.ai/en/license/) applies to the dataset excerpts.
 
+## Local synthesis dashboard
+
+The [synthesis dashboard](synthesis_dashboard/README.md) runs locally against your pairing manifest. It tracks production, review and a $10 budget across OpenRouter and OpenAI.
+
 ## Current inventory
 
 | Source | Recordings / excerpts | Identity groups | Scope |

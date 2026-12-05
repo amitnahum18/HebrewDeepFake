@@ -31,3 +31,4 @@ openrouter_outputs/
 synthetic_pilot/budget.json
 synthetic_pilot/audio/
 synthetic_pilot/human_reference_audio/
+synthetic_dataset/

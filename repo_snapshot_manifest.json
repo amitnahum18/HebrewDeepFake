@@ -9,8 +9,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 462,
-      "sha256": "b638631203d4aef17f5fc45313a01b922f9de78053bb98012309f57d346ed8e6"
+      "bytes": 481,
+      "sha256": "4653182f1ef393a167dd110c01b7eff77b054272e6bf57372eb52d68de6f65ed"
     },
     {
       "path": "analyze_voice_distributions.py",
@@ -759,8 +759,8 @@
     },
     {
       "path": "openrouter_client.py",
-      "bytes": 7405,
-      "sha256": "fe72e86c5d5075b89870bb71e5749cb1ecb3a26916c359557de7af9b0bd5e20d"
+      "bytes": 7520,
+      "sha256": "ffebf12dc10ac0c851ff13a725d3419299b307eaa3c2d7d93e92a55734b8928b"
     },
     {
       "path": "openrouter_example.py",
@@ -929,8 +929,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9222,
-      "sha256": "dec2dd4a2e0f78c644b4c2bc8da74b9d8ba2b3c19363c1b567efbc50441ee387"
+      "bytes": 9430,
+      "sha256": "2ebbbc62ef272ed2bbdc16e5cb276609c93da9199112c89019373a03de200473"
     },
     {
       "path": "README_EDA.md",
@@ -1751,10 +1751,60 @@
       "path": "docs/.nojekyll",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 80,
+      "sha256": "d76c1532d4379ecad5c02d8080ecdb73e65e379575d3132a0175be836e792363"
+    },
+    {
+      "path": "requirements-dashboard.txt",
+      "bytes": 110,
+      "sha256": "6376eb8cd7cc4a0251d9885cd8e66d2d32c78c0fd3e5d98d7496f1be40977f4f"
+    },
+    {
+      "path": "synthesis_dashboard/__init__.py",
+      "bytes": 49,
+      "sha256": "a7bc6694a6f0e70f757c7cb9eb1cb73755dd15dad98591a837f025ab556423f3"
+    },
+    {
+      "path": "synthesis_dashboard/README.md",
+      "bytes": 2345,
+      "sha256": "1926fbca86338e5eb650e50febbb456813c72f8a68ab586504c9840767daa3bd"
+    },
+    {
+      "path": "synthesis_dashboard/server.py",
+      "bytes": 13524,
+      "sha256": "0608c049fc37e46ea4a957811dad0b79f19f9289d1c9707b9401fd6fc10319da"
+    },
+    {
+      "path": "synthesis_dashboard/store.py",
+      "bytes": 13384,
+      "sha256": "968eb077603a67d7ca0f50e2061b8d8a5c54c029c84b45e8e7d6c4a5ed623f6b"
+    },
+    {
+      "path": "synthesis_dashboard/providers.py",
+      "bytes": 12465,
+      "sha256": "0e1f0a23c8376d9fe68dd000aea9b2461c3809ba91e97d219fa82165ea953b8c"
+    },
+    {
+      "path": "synthesis_dashboard/static/index.html",
+      "bytes": 4120,
+      "sha256": "05ddc21d79496b971e92ac2cf7140e0829ff8b276d7dd87744c6bc4f9f15d8bc"
+    },
+    {
+      "path": "synthesis_dashboard/static/dashboard.css",
+      "bytes": 3851,
+      "sha256": "59a58b9f87ec893b44816cb56f1723333c92bfd7d1fb590e21c2ffe01461c40a"
+    },
+    {
+      "path": "synthesis_dashboard/static/dashboard.js",
+      "bytes": 8961,
+      "sha256": "cf148a0bb0707a375768251f536f9d30db67c724872c97f22bba39c7d00d171a"
     }
   ],
-  "file_count": 350,
-  "total_bytes": 47069638,
+  "file_count": 360,
+  "total_bytes": 47128869,
   "excluded_real_exports": [
     {
       "path": "eda_outputs/recording_features.csv",
